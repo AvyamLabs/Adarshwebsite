@@ -1,0 +1,602 @@
+{
+  "layout": {
+    "primaryNavigation": "Primary navigation",
+    "breadcrumbLabel": "Breadcrumb",
+    "languageLabel": "Choose language",
+    "navigation": {
+      "home": "Home",
+      "about": "About",
+      "teachers": "Our Team",
+      "classes": "Classes",
+      "blog": "Blog",
+      "notices": "Notices",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    },
+    "theme": {
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode"
+    },
+    "menu": {
+      "open": "Open navigation menu",
+      "close": "Close navigation menu"
+    },
+    "footer": {
+      "about": "A welcoming place to learn, grow, and shape the future.",
+      "quickLinks": "Quick links",
+      "contact": "Contact",
+      "addressPending": "School address to be added",
+      "phonePending": "School phone number to be added",
+      "emailPending": "School email to be added",
+      "copyright": "© {year} {school}. All rights reserved.",
+      "affiliation": "Board affiliation number",
+      "affiliationPending": "To be added",
+      "privacy": "Privacy"
+    },
+    "socials": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "youtube": "YouTube"
+    },
+    "floating": {
+      "whatsapp": "Open WhatsApp",
+      "backToTop": "Back to top"
+    }
+  },
+  "componentUI": {
+    "person": {
+      "experience": "Experience",
+      "yearsExperience": "years of experience",
+      "studentsTaught": "students taught",
+      "categories": {
+        "principal": "Principal",
+        "higher_secondary": "Higher Secondary",
+        "secondary": "Secondary",
+        "clerical": "Clerical",
+        "helper": "Support Staff"
+      }
+    },
+    "video": {
+      "play": "Play school video",
+      "dialogTitle": "School video",
+      "close": "Close video"
+    },
+    "testimonials": {
+      "regionLabel": "Testimonials",
+      "showItem": "Show testimonial {number}"
+    },
+    "teacherSpotlight": {
+      "regionLabel": "Teacher spotlight"
+    },
+    "notices": {
+      "regionLabel": "School notices"
+    },
+    "gallery": {
+      "regionLabel": "Photo gallery",
+      "openImage": "Open image {number}: {description}",
+      "close": "Close image"
+    }
+  },
+  "componentDemo": {
+    "title": "Reusable Components",
+    "description": "A visual preview of the school's reusable interface components.",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Component showcase"
+    },
+    "sectionHeading": {
+      "eyebrow": "Our school",
+      "title": "A place to learn and grow",
+      "subtitle": "A few of the building blocks used across the school website."
+    },
+    "photoText": {
+      "title": "Learning with purpose",
+      "text": "Curiosity, care, and practical experiences help every learner find their path.",
+      "imageAlt": "Students learning together in a classroom"
+    },
+    "infoCards": {
+      "mottoTitle": "Motto",
+      "mottoText": "Learn with curiosity. Grow with confidence.",
+      "visionTitle": "Vision",
+      "visionText": "Help every learner become a thoughtful and capable member of the community.",
+      "missionTitle": "Mission",
+      "missionText": "Create a supportive environment for learning, character, and discovery."
+    },
+    "stats": {
+      "students": "Students",
+      "educators": "Educators",
+      "years": "Years of learning"
+    },
+    "timeline": {
+      "item1": {
+        "date": "1998",
+        "title": "A school community begins",
+        "description": "Local families and educators come together around a shared belief in learning."
+      },
+      "item2": {
+        "date": "2010",
+        "title": "New learning spaces open",
+        "description": "Additional classrooms and activity areas support a growing student community."
+      },
+      "item3": {
+        "date": "Today",
+        "title": "Growing toward the future",
+        "description": "Students continue to learn, contribute, and imagine what comes next."
+      }
+    },
+    "categories": {
+      "all": "All",
+      "research": "Research",
+      "programs": "Programs",
+      "events": "Events",
+      "innovation": "Innovation"
+    },
+    "search": {
+      "label": "Search components",
+      "placeholder": "Search by name or subject",
+      "noResults": "No matching stories found."
+    },
+    "tag": "Featured",
+    "video": {
+      "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+    },
+    "sections": {
+      "values": "School values",
+      "statistics": "A school snapshot",
+      "timeline": "Our journey",
+      "people": "Meet our team",
+      "classes": "Learning pathways",
+      "activities": "School activities",
+      "events": "Coming together",
+      "stories": "Stories from school",
+      "notices": "Latest notices",
+      "gallery": "School in pictures",
+      "video": "A glimpse of school life"
+    },
+    "animations": {
+      "title": "Animation wrappers",
+      "description": "Examples respond to scrolling and respect your motion preference.",
+      "fadeUp": "This panel fades up when it enters the viewport.",
+      "stagger": "Staggered item",
+      "slideIn": "This panel slides in from the left.",
+      "countUp": "Animated value",
+      "parallax": "Scroll to see the image move gently.",
+      "drawLine": "Scroll to draw the line.",
+      "pageTransition": "This panel uses the page transition wrapper.",
+      "replay": "Replay transition",
+      "transitionSample": "Transition example",
+      "staggerItems": {
+        "first": "First item",
+        "second": "Second item",
+        "third": "Third item"
+      }
+    }
+  },
+  "home": {
+    "metadata": {
+      "title": "Adarsh School | Learn, grow, belong",
+      "description": "A welcoming school community where every learner can grow with confidence.",
+      "imageAlt": "The welcoming campus of Adarsh School"
+    },
+    "hero": {
+      "eyebrow": "Adarsh School · Learn, grow, belong",
+      "headline": "A brighter future starts with a curious mind.",
+      "description": "Rooted in community and driven by discovery, we help every learner find the confidence to shape their future.",
+      "imageAlt": "The welcoming campus of Adarsh School",
+      "exploreClasses": "Explore Classes",
+      "takeTour": "Take a Tour",
+      "scrollCue": "Discover our school"
+    },
+    "welcome": {
+      "title": "A warm welcome from our Principal",
+      "imageAlt": "Principal {name} of Adarsh School",
+      "principalSignature": "{name} · {role}"
+    },
+    "values": {
+      "eyebrow": "What guides us",
+      "heading": "Learning with purpose",
+      "mottoTitle": "Our Motto",
+      "mottoText": "Learn with curiosity. Grow with confidence.",
+      "visionTitle": "Our Vision",
+      "visionText": "To nurture thoughtful, capable learners who contribute with compassion and purpose.",
+      "missionTitle": "Our Mission",
+      "missionText": "To create a supportive environment where every student can learn, discover, and thrive."
+    },
+    "stats": {
+      "heading": "Growing together",
+      "students": "Students",
+      "teachers": "Dedicated educators",
+      "years": "Years of learning",
+      "results": "Academic results"
+    },
+    "classes": {
+      "heading": "Learning pathways",
+      "subtitle": "A strong foundation and the freedom to explore new interests at every stage.",
+      "secondary": "Secondary",
+      "higherSecondary": "Higher Secondary",
+      "grade9": "Standard 9",
+      "grade10": "Standard 10",
+      "grade11": "Standard 11",
+      "grade12": "Standard 12",
+      "grade9Description": "Build strong foundations across core subjects.",
+      "grade10Description": "Grow confidence and prepare for the next step.",
+      "grade11Description": "Explore a stream that matches your interests.",
+      "grade12Description": "Deepen your knowledge and prepare for future study."
+    },
+    "extracurricular": {
+      "heading": "More ways to grow",
+      "subtitle": "Students learn teamwork, creativity, and confidence through shared experiences.",
+      "artsTitle": "Arts and culture",
+      "artsText": "Music, performance, and creative expression bring the school community together.",
+      "sportsTitle": "Sports and wellbeing",
+      "sportsText": "Team games and movement help students build healthy habits and sportsmanship.",
+      "innovationTitle": "Clubs and discovery",
+      "innovationText": "Hands-on projects invite learners to experiment, collaborate, and explore ideas."
+    },
+    "teacherSpotlight": {
+      "heading": "Teacher Spotlight"
+    },
+    "activities": {
+      "heading": "Activities and functions",
+      "subtitle": "A look at the moments, celebrations, and discoveries that shape school life."
+    },
+    "testimonials": {
+      "heading": "Stories from our community",
+      "subtitle": "Words from the families and alumni who are part of the Adarsh School journey."
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "About Adarsh School",
+      "description": "Discover Adarsh School's story, mission, vision, facilities, and community."
+    },
+    "bannerTitle": "About Adarsh School",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "About"
+    },
+    "intro": {
+      "title": "Akhil Anjana Kelavani Mandal Patan",
+      "text": "Our vision is to create an environment where knowledge meets values, opportunities meet aspirations, and every student's dream finds the wings to fly. Because shaping a better tomorrow begins with educating today's generation.",
+      "imageAlt": "Students learning together at school"
+    },
+    "mission": {
+      "title": "Our Mission",
+      "text": "We create a caring, inclusive environment where every student can learn with curiosity, grow through meaningful experiences, and develop the skills to contribute to their community.",
+      "imageAlt": "Students collaborating on a classroom activity"
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "We envision thoughtful, capable learners who approach the future with confidence, respect for others, and a desire to make a positive difference.",
+      "imageAlt": "Students sharing ideas and learning together"
+    },
+    "journey": {
+      "title": "Our Journey",
+      "subtitle": "A growing school community, shaped by generations of learners and educators.",
+      "foundationTitle": "A school community begins",
+      "foundationDescription": "Adarsh School opens its doors with a commitment to accessible, supportive education.",
+      "newSpacesTitle": "New learning spaces open",
+      "newSpacesDescription": "The campus grows to welcome more students and support new learning experiences.",
+      "todayDate": "Today",
+      "todayTitle": "Growing toward the future",
+      "todayDescription": "Our students continue to learn, contribute, and imagine what comes next."
+    },
+    "principal": {
+      "eyebrow": "A message from our Principal",
+      "title": "Learning, growing, and belonging",
+      "imageAlt": "Adarsh School Principal {name}",
+      "message": "At Adarsh School, we believe every child has the potential to thrive. Our teachers work closely with students and families to nurture curiosity, build confidence, and make each day a meaningful step in their learning journey."
+    },
+    "facilities": {
+      "title": "Spaces that support learning",
+      "subtitle": "Our learning spaces invite students to explore, practise, and grow together.",
+      "libraryTitle": "Library and reading",
+      "libraryDescription": "A welcoming collection of books and quiet spaces encourages reading, research, and independent discovery.",
+      "scienceLabTitle": "Science laboratory",
+      "scienceLabDescription": "Hands-on experiments help students connect classroom concepts with observation and discovery.",
+      "sportsTitle": "Sports and play",
+      "sportsDescription": "Shared games and physical activities support wellbeing, teamwork, and a spirit of fair play."
+    },
+    "alumni": {
+      "title": "Our alumni",
+      "subtitle": "Former students carry their learning and experiences into new paths and communities.",
+      "batchLabel": "Class of {year}",
+      "alumni1": "Continued on to study engineering and pursue a career in technology.",
+      "alumni2": "Uses creative thinking and community service to make a positive difference.",
+      "alumni3": "Pursuing further studies in science with a passion for discovery."
+    },
+    "testimonials": {
+      "title": "A school remembered",
+      "subtitle": "A few words from the families and alumni who remain part of our community."
+    }
+  },
+  "teachers": {
+    "metadata": {
+      "title": "Our Team | Adarsh School",
+      "description": "Meet the teachers, school leaders, and support staff who make learning possible."
+    },
+    "bannerTitle": "Our Team",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Our Team"
+    },
+    "directory": {
+      "title": "Meet our school community",
+      "subtitle": "Get to know the educators and staff who support our students every day."
+    },
+    "filters": {
+      "label": "Filter staff by category",
+      "all": "All",
+      "helpers": "Helpers"
+    },
+    "search": {
+      "label": "Search by name or subject",
+      "placeholder": "Search by name or subject",
+      "noResults": "No teachers or staff match your search."
+    },
+    "principal": {
+      "eyebrow": "Featured Principal",
+      "title": "A message from our Principal"
+    }
+  },
+  "classesPage": {
+    "metadata": {
+      "title": "Classes and Subjects | Adarsh School",
+      "description": "Explore classes, streams, subjects, teachers, and syllabus information at Adarsh School."
+    },
+    "bannerTitle": "Classes and Subjects",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Classes"
+    },
+    "intro": {
+      "title": "Explore learning pathways",
+      "subtitle": "Choose a standard, explore its streams and subjects, and find the teachers and resources connected to each subject."
+    },
+    "groups": {
+      "higherSecondary": "Higher Secondary",
+      "secondary": "Secondary"
+    },
+    "tree": {
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "selectSubject": "Select subject",
+      "grades": {
+        "std9": "Standard 9",
+        "std10": "Standard 10",
+        "std11": "Standard 11",
+        "std12": "Standard 12"
+      },
+      "streams": {
+        "science": "Science",
+        "commerce": "Commerce",
+        "arts": "Arts",
+        "groupA": "Group A - Mathematics",
+        "groupB": "Group B - Biology"
+      },
+      "subjects": {
+        "english": "English",
+        "gujarati": "Gujarati",
+        "mathematics": "Mathematics",
+        "science": "Science",
+        "socialScience": "Social Science",
+        "sanskrit": "Sanskrit",
+        "physics": "Physics",
+        "chemistry": "Chemistry",
+        "biology": "Biology",
+        "accountancy": "Accountancy",
+        "businessStudies": "Business Studies",
+        "statistics": "Statistics",
+        "history": "History",
+        "geography": "Geography",
+        "sociology": "Sociology"
+      }
+    },
+    "detail": {
+      "panelLabel": "Selected subject information",
+      "subjectLabel": "Selected subject",
+      "teachers": "Teachers",
+      "noTeachers": "Teacher information for this subject will be added soon.",
+      "syllabus": "View syllabus PDF",
+      "timetable": "Timetable",
+      "timetablePending": "The latest timetable will be available here once it is published.",
+      "emptyTitle": "Choose a subject",
+      "emptyText": "Expand a standard and select a subject to view its teachers, syllabus, and timetable information."
+    }
+  },
+  "contactPage": {
+    "metadata": {
+      "title": "Contact Adarsh School",
+      "description": "Contact Adarsh School, find school information, and get directions."
+    },
+    "bannerTitle": "Contact Us",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Contact"
+    },
+    "intro": {
+      "title": "We'd love to hear from you",
+      "subtitle": "Send an enquiry or use the contact details below to get in touch with our school."
+    },
+    "form": {
+      "name": "Your name",
+      "phone": "Phone number",
+      "email": "Email address",
+      "message": "Your message",
+      "submit": "Send enquiry",
+      "sending": "Sending...",
+      "honeypotLabel": "Leave this field empty",
+      "validation": {
+        "name": "Enter a name between 2 and 100 characters.",
+        "phone": "Enter a phone number between 7 and 30 characters.",
+        "email": "Enter a valid email address.",
+        "message": "Enter a message between 10 and 5000 characters."
+      },
+      "status": {
+        "success": "Thank you. Your enquiry has been received.",
+        "emailNotificationPending": "Your enquiry was received, but its email notification could not be delivered.",
+        "invalidInput": "Please check your details and try again.",
+        "rateLimited": "Too many enquiries were sent. Please wait a moment and try again.",
+        "storageFailed": "We couldn't save your enquiry right now. Please try again later.",
+        "databaseNotConfigured": "The enquiry service is not configured yet. Please contact the school directly.",
+        "unexpected": "Something went wrong. Please try again."
+      }
+    },
+    "details": {
+      "title": "School contact details",
+      "address": "Address",
+      "addressPending": "School address to be added",
+      "phone": "Phone",
+      "phonePending": "School phone number to be added",
+      "email": "Email",
+      "emailPending": "School email to be added",
+      "officeHours": "Office hours",
+      "officeHoursPending": "Office hours will be added when confirmed."
+    },
+    "map": {
+      "title": "Map showing the school location",
+      "unavailable": "A school address has not been added yet, so map directions are not available."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "A few helpful answers before you get in touch.",
+      "admissionsQuestion": "How can I ask about admissions?",
+      "admissionsAnswer": "Send us an enquiry using the form and include the student's grade and the academic year you are asking about.",
+      "officeQuestion": "When can I speak with the school office?",
+      "officeAnswer": "The office schedule will be published here once it has been confirmed.",
+      "visitQuestion": "Can I arrange a visit to the school?",
+      "visitAnswer": "Please contact the school to arrange a visit. Confirmed contact details will be published on this page."
+    }
+  },
+  "blogPage": {
+    "metadata": {
+      "title": "School Stories | Adarsh School",
+      "description": "Read stories, research, programs, events, and ideas from the Adarsh School community."
+    },
+    "bannerTitle": "School Stories",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Blog"
+    },
+    "intro": {
+      "title": "Stories from our school",
+      "subtitle": "Explore ideas, research, programs, and moments from the Adarsh School community."
+    },
+    "featured": "Featured story",
+    "readMore": "Read the story",
+    "categories": {
+      "all": "All",
+      "label": "Filter stories by category",
+      "research": "Research",
+      "programs": "Programs",
+      "events": "Events",
+      "innovation": "Innovation"
+    },
+    "search": {
+      "label": "Search stories",
+      "placeholder": "Search by title, topic, or author",
+      "noResults": "No stories match your search. Try another category or search term.",
+      "noPosts": "There are no published stories yet."
+    },
+    "pagination": {
+      "label": "Blog pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {current} of {total}"
+    }
+  },
+  "postPage": {
+    "metadata": {
+      "notFoundTitle": "Story not found | Adarsh School"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "blog": "Blog"
+    },
+    "authorByline": "Written by",
+    "share": {
+      "title": "Share this story",
+      "facebook": "Facebook",
+      "whatsapp": "WhatsApp",
+      "x": "X",
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "copyFailed": "Could not copy the link. Please copy the page address from your browser."
+    },
+    "related": {
+      "title": "Related stories",
+      "subtitle": "More stories from our school community."
+    }
+  },
+  "galleryPage": {
+    "metadata": {
+      "title": "School Gallery | Adarsh School",
+      "description": "Explore photos of learning, celebrations, sports, and community life at Adarsh School."
+    },
+    "bannerTitle": "School Gallery",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Gallery"
+    },
+    "intro": {
+      "title": "School life in pictures",
+      "subtitle": "Explore moments from learning, celebrations, sports, and community activities."
+    },
+    "photos": {
+      "annualDay": "Students celebrating Annual Day",
+      "athletics": "Students taking part in an athletics meet",
+      "innovation": "Students exploring a hands-on learning project",
+      "navratri": "School community celebrating a cultural gathering",
+      "greenDay": "Students caring for plants on campus",
+      "independenceDay": "Students participating in a school assembly"
+    }
+  },
+  "noticesPage": {
+    "metadata": {
+      "title": "Notices | Adarsh School",
+      "description": "Read the latest notices and updates from Adarsh School."
+    },
+    "bannerTitle": "School Notices",
+    "breadcrumbs": {
+      "home": "Home",
+      "current": "Notices"
+    },
+    "intro": {
+      "title": "Latest school notices",
+      "subtitle": "Important updates and announcements for students and families."
+    },
+    "pinned": "Pinned",
+    "download": "Download notice",
+    "items": {
+      "assessment": "Term 2 assessment schedule is now available",
+      "parentMeeting": "Parent-teacher meeting for secondary classes",
+      "schoolHours": "School hours update for the winter term",
+      "sportsRegistration": "Inter-house sports registration",
+      "holidayCalendar": "Holiday calendar for the academic year"
+    }
+    },
+    "privacy": {
+      "metadata": {
+        "title": "Privacy | Adarsh School",
+        "description": "How Adarsh School handles contact enquiries and essential website data."
+      },
+      "bannerTitle": "Privacy",
+      "breadcrumbs": {
+        "home": "Home",
+        "current": "Privacy"
+      },
+      "intro": {
+        "title": "Your privacy matters",
+        "text": "This page explains what information may be processed when you use the Adarsh School website."
+      },
+      "sections": {
+        "contactTitle": "Contact enquiries",
+        "contactText": "If you send an enquiry, we use the name, contact details, and message you provide to respond and handle your request. Enquiry information is available to authorized school staff.",
+        "essentialTitle": "Essential website data",
+        "essentialText": "The website stores your theme choice in your browser. When authorized staff sign in to the administration area, Supabase authentication uses session data to keep the account secure.",
+        "trackingTitle": "Analytics and advertising",
+        "trackingText": "The website does not use advertising trackers or analytics cookies. Embedded third-party media, such as a video, may be subject to that provider’s own privacy practices."
+      }
+    }
+  }
+}

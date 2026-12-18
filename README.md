@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adarsh School Website
 
-## Getting Started
+Next.js App Router website foundation for Adarsh School.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm run start` - start the production server
+- `npm run lint` - run ESLint
+- `npm run seed` - load the database with sample content
+- `npm run format` - format the workspace
+- `npm run format:check` - check formatting
 
-## Learn More
+## Environment
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local` and add the project credentials before using
+Supabase, Resend, or production deployment features. Leave both public Supabase
+variables blank to use fixture content; configuring only one is treated as an
+error.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Supabase schema and row-level security policies are in
+`supabase/migrations`. With Docker running, start the local Supabase services
+and apply the migration:
 
-## Deploy on Vercel
+```bash
+npm run db:start
+npm run db:reset
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and
+`SUPABASE_SERVICE_ROLE_KEY` in `.env.local` using the local values reported by
+`npx supabase status`, then load the sample public content:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run seed
+```
+
+Stop the local services when finished with `npm run db:stop`.
+
+The public pages read active staff, classes, notices, activities, gallery
+images, testimonials, alumni, and site settings from Supabase when both public
+Supabase variables are configured. Without them, the existing local fixtures
+are used. Query or configuration errors from a configured database are surfaced
+instead of silently switching back to fixture content.
+
+The service-role key is for server-side scripts only; never expose it through a
+`NEXT_PUBLIC_` variable or browser code. New Auth users receive the `teacher`
+role by default. Local Supabase sign-up is disabled; disable public sign-up in
+the hosted project's Auth settings as well, and have an administrator invite
+staff accounts.
+
+To bootstrap the first administrator, invite the account in Supabase Auth, then
+promote its profile once from the SQL Editor:
+
+```sql
+UPDATE public.profiles
+SET role = 'admin'
+WHERE id = (SELECT id FROM auth.users WHERE email = 'admin@example.com');
+```
+
+Row-level security makes published/active content publicly readable. Admins
+manage all records; principals manage staff and notices and review pending
+posts; teachers manage their own draft or pending posts; editors manage notices,
+gallery content, and events. Contact messages and audit logs are admin-only.
