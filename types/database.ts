@@ -25,6 +25,7 @@ export type Database = {
         subject: string | null;
         qualification: string;
         joining_year: number;
+        previous_experience: number;
         photo_url: string;
         bio: string;
         translations: Json;

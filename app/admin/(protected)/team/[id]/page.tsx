@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { StaffForm } from "@/components/admin/team/staff-form";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { requireAdminRole } from "@/lib/admin/auth";
 import type { StaffProfile } from "@/types";
 
 export default async function EditTeamMemberPage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   if (!/^[\da-f-]{36}$/i.test(id)) notFound();
 
@@ -29,6 +31,7 @@ export default async function EditTeamMemberPage({ params }: { params: Promise<{
     subject: staffResult.data.subject ?? undefined,
     qualification: staffResult.data.qualification,
     joining_year: staffResult.data.joining_year,
+    previous_experience: staffResult.data.previous_experience ?? 0,
     photo_url: staffResult.data.photo_url,
     bio: staffResult.data.bio,
     display_order: staffResult.data.display_order,

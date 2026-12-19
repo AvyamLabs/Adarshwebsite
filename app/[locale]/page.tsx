@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { BookOpen, Lightbulb, Music2, Trophy } from "lucide-react";
 import { ActivityCard } from "@/components/cards/activity-card";
 import { ClassCard } from "@/components/cards/class-card";
@@ -58,7 +58,6 @@ async function HomePageContent() {
   const [
     t,
     tPerson,
-    locale,
     peopleResult,
     classTreeResult,
     noticesResult,
@@ -68,7 +67,6 @@ async function HomePageContent() {
   ] = await Promise.all([
     getTranslations("home"),
     getTranslations("componentUI.person"),
-    getLocale(),
     getPeople(),
     getClassTree(),
     getNotices(),
@@ -82,7 +80,7 @@ async function HomePageContent() {
   const activities = activitiesResult.data;
   const testimonials = testimonialsResult.data;
   const settings = settingsResult.data;
-  const useLiveCopy = locale === "en" && settings !== null;
+  const useLiveCopy = settings !== null;
   const principal = people.find((person) => person.category === "principal");
 
   const classLabels: Record<number, { title: string; description: string }> = {
@@ -154,7 +152,7 @@ async function HomePageContent() {
         {principal && (
           <PhotoTextRow
             image={{
-              src: principal.photo_url,
+              src: principal.photo_url || "/person-placeholder.svg",
               alt: t("welcome.imageAlt", { name: principal.name }),
             }}
             title={t("welcome.title")}

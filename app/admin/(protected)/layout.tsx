@@ -36,6 +36,8 @@ const adminNavigation: AdminNavLink[] = [
   { href: "/admin/demo-content", label: "Demo content", roles: adminRoles },
 ];
 
+export const instant = false;
+
 export default function ProtectedAdminLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense

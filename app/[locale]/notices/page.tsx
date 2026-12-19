@@ -5,6 +5,7 @@ import { AsyncPageBoundary } from "@/components/layout/async-page-boundary";
 import { PageBanner } from "@/components/layout/page-banner";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { getNotices } from "@/lib/data/live";
+import { safeHttpUrl } from "@/lib/url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("noticesPage.metadata");
@@ -102,15 +103,20 @@ async function NoticesPageContent() {
                       </h2>
                     </div>
                   </div>
-                  {notice.file_url && (
-                    <a
-                      href={notice.file_url}
-                      className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      <ArrowDownToLine aria-hidden="true" className="size-4" />
-                      {t("download")}
-                    </a>
-                  )}
+                  {(() => {
+                    const safeFileUrl = safeHttpUrl(notice.file_url);
+                    return (
+                      safeFileUrl && (
+                        <a
+                          href={safeFileUrl}
+                          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        >
+                          <ArrowDownToLine aria-hidden="true" className="size-4" />
+                          {t("download")}
+                        </a>
+                      )
+                    );
+                  })()}
                 </li>
               );
             })}

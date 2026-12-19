@@ -4,21 +4,22 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminRole } from "@/lib/admin/auth";
 import { mergeTextTranslations } from "@/lib/i18n/content";
+import { httpUrlSchema, optionalHttpUrlSchema } from "@/lib/url";
 import type { Json } from "@/types/database";
 
 const settingsSchema = z.object({
-  hero_image_url: z.union([z.literal(""), z.string().url().max(2000)]),
-  about_banner_image_url: z.union([z.literal(""), z.string().url().max(2000)]),
-  about_image_url: z.union([z.literal(""), z.string().url().max(2000)]),
-  mission_image_url: z.union([z.literal(""), z.string().url().max(2000)]),
-  vision_image_url: z.union([z.literal(""), z.string().url().max(2000)]),
-  journey_poster_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  hero_image_url: optionalHttpUrlSchema,
+  about_banner_image_url: optionalHttpUrlSchema,
+  about_image_url: optionalHttpUrlSchema,
+  mission_image_url: optionalHttpUrlSchema,
+  vision_image_url: optionalHttpUrlSchema,
+  journey_poster_url: optionalHttpUrlSchema,
   trust_name: z.string().trim().max(160),
   trust_quote: z.string().trim().max(3000),
   motto: z.string().trim().max(1000),
   vision: z.string().trim().max(3000),
   mission: z.string().trim().max(3000),
-  journey_video_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  journey_video_url: optionalHttpUrlSchema,
 });
 
 const statsSchema = z.array(
@@ -41,9 +42,9 @@ const contactSchema = z.object({
   phone: z.string().max(100).optional(),
   email: z.string().max(254).optional(),
   office_hours: z.string().max(300).optional(),
-  map_url: z.union([z.literal(""), z.string().url().max(2000)]).optional(),
+  map_url: optionalHttpUrlSchema.optional(),
 });
-const socialSchema = z.record(z.string().max(60), z.string().url().max(2000));
+const socialSchema = z.record(z.string().max(60), httpUrlSchema);
 
 function parseJsonField<T>(formData: FormData, key: string, schema: z.ZodType<T>): T {
   const raw = formData.get(key);
@@ -74,9 +75,9 @@ export async function saveSiteSettingsAction(formData: FormData) {
     journey_poster_url: formData.get("journey_poster_url") ?? "",
     trust_name: formData.get("trust_name") ?? "",
     trust_quote: formData.get("trust_quote") ?? "",
-    motto: formData.get("motto"),
-    vision: formData.get("vision"),
-    mission: formData.get("mission"),
+    motto: formData.get("motto") ?? "",
+    vision: formData.get("vision") ?? "",
+    mission: formData.get("mission") ?? "",
     journey_video_url: formData.get("journey_video_url") ?? "",
   });
   if (!parsed.success) throw new Error("Please review the site settings fields.");

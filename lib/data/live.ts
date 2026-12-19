@@ -268,13 +268,28 @@ export const getPeople = cache(async (fallback: StaffProfile[] = fallbackPeople)
   await io();
   const [staffResult, settingsResult] = await Promise.all([
     readPublicData<StaffProfile[]>("staff", fallback, async (client, locale) => {
-      const result = await client
+      const baseColumns =
+        "id, name, category, subject, qualification, joining_year, photo_url, bio, display_order, is_active, translations";
+      let result: {
+        data: Array<
+          Omit<Database["public"]["Tables"]["staff"]["Row"], "previous_experience" | "is_demo" | "created_at" | "updated_at"> & {
+            previous_experience?: number;
+          }
+        > | null;
+        error: { code?: string; message: string } | null;
+      } = await client
         .from("staff")
-        .select(
-          "id, name, category, subject, qualification, joining_year, photo_url, bio, display_order, is_active, translations",
-        )
+        .select(`${baseColumns}, previous_experience`)
         .eq("is_active", true)
         .order("display_order", { ascending: true });
+
+      if (result.error?.code === "42703") {
+        result = await client
+          .from("staff")
+          .select(baseColumns)
+          .eq("is_active", true)
+          .order("display_order", { ascending: true });
+      }
 
       return {
         data:
@@ -292,6 +307,7 @@ export const getPeople = cache(async (fallback: StaffProfile[] = fallbackPeople)
               row.qualification,
             ),
             joining_year: row.joining_year,
+            previous_experience: row.previous_experience ?? 0,
             photo_url: row.photo_url,
             bio: translatedText(row.translations, locale, "bio", row.bio),
             display_order: row.display_order,
@@ -559,6 +575,12 @@ export const getSiteSettings = cache(async () => {
               locale,
               "mission",
               result.data.mission,
+            ),
+            trust_name: translatedText(
+              result.data.translations,
+              locale,
+              "trust_name",
+              result.data.trust_name,
             ),
             trust_quote: translatedText(
               result.data.translations,

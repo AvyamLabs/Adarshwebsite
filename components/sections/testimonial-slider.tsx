@@ -45,7 +45,13 @@ export function TestimonialSlider({ testimonials }: TestimonialSliderProps) {
           <p className="text-fluid-lg leading-relaxed text-foreground">{active.text}</p>
           <footer className="mt-7 flex flex-col items-center">
             <div className="relative size-16 overflow-hidden rounded-full bg-muted">
-              <Image src={active.photo_url} alt="" fill sizes="64px" className="object-cover" />
+              <Image
+                src={active.photo_url || "/person-placeholder.svg"}
+                alt=""
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
             </div>
             <cite className="mt-3 not-italic">
               <span className="block font-bold text-foreground">{active.name}</span>

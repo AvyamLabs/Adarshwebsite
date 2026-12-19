@@ -29,7 +29,10 @@ export default async function AdminPostsPage({ searchParams }: PostsPageProps) {
     .select("id, title, slug, status, author_id, author_name, created_at", { count: "exact" })
     .order("created_at", { ascending: false })
     .range(offset, offset + pageSize - 1);
-  if (query) postsQuery = postsQuery.ilike("title", `%${query}%`);
+  if (query) {
+    const escapedQuery = query.replace(/[\\%_]/g, "\\$&");
+    postsQuery = postsQuery.ilike("title", `%${escapedQuery}%`);
+  }
   if (status) postsQuery = postsQuery.eq("status", status);
 
   const { data: posts, count, error } = await postsQuery;

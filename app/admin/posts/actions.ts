@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminContext } from "@/lib/admin/auth";
 import { mergeTextTranslations } from "@/lib/i18n/content";
+import { optionalHttpUrlSchema } from "@/lib/url";
 import type { Database, Json } from "@/types/database";
 
 export type PostActionState = { error?: string; success?: string };
@@ -18,7 +19,7 @@ const postFieldsSchema = z.object({
     .max(180)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   excerpt: z.string().trim().max(500),
-  cover_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  cover_url: optionalHttpUrlSchema,
   category_id: z.union([z.literal(""), z.string().uuid()]),
   intent: z.enum(["draft", "submit", "publish"]),
 });
@@ -51,6 +52,9 @@ export async function savePostAction(
   _previousState: PostActionState,
   formData: FormData,
 ): Promise<PostActionState> {
+  if (formData.getAll("media_uploading").includes("true")) {
+    return { error: "Wait for the cover image upload to finish before saving." };
+  }
   const parsed = postFieldsSchema.safeParse({
     id: formData.get("id") || undefined,
     title: formData.get("title"),
@@ -111,7 +115,7 @@ export async function savePostAction(
   if (parsed.data.id) {
     const { data: previousPost, error: previousError } = await supabase
       .from("posts")
-      .select("slug, author_id, author_name, translations")
+      .select("slug, author_id, author_name, status, translations")
       .eq("id", parsed.data.id)
       .maybeSingle();
     if (previousError) {
@@ -119,6 +123,13 @@ export async function savePostAction(
       return { error: "Could not load this post for editing." };
     }
     if (!previousPost) return { error: "This post no longer exists or you cannot edit it." };
+    if (
+      profile.role === "teacher" &&
+      (previousPost.author_id !== user.id ||
+        (previousPost.status !== "draft" && previousPost.status !== "pending"))
+    ) {
+      return { error: "You can only edit your own draft or pending posts." };
+    }
     previousSlug = previousPost.slug;
 
     const { data, error } = await supabase

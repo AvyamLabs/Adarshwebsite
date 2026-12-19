@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { safeHttpUrl } from "@/lib/url";
 
 type MapEmbedProps = {
   src?: string;
@@ -7,10 +8,11 @@ type MapEmbedProps = {
 };
 
 export function MapEmbed({ src, title, unavailableMessage }: MapEmbedProps) {
-  return src ? (
+  const safeSrc = safeHttpUrl(src);
+  return safeSrc ? (
     <iframe
       title={title}
-      src={src}
+      src={safeSrc}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
       className="aspect-video w-full rounded-[var(--radius-card)] border border-border bg-muted shadow-soft-sm"

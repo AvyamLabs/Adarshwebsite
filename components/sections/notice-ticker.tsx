@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Bell } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { safeHttpUrl } from "@/lib/url";
 import type { Notice } from "@/types";
 
 type NoticeTickerProps = {
@@ -24,29 +25,32 @@ export function NoticeTicker({ notices }: NoticeTickerProps) {
         <span className="sr-only">{t("regionLabel")}</span>
       </span>
       <ul className="notice-ticker-track flex w-max items-center group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
-        {items.map((notice, index) => (
-          <li
-            key={`${notice.id}-${index}`}
-            aria-hidden={index >= notices.length ? true : undefined}
-            className="flex items-center gap-3 px-6 text-sm"
-          >
-            {notice.file_url ? (
-              <a
-                href={notice.file_url}
-                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <time dateTime={notice.date}>{notice.date}</time>
-                <span>{notice.title}</span>
-                <ArrowUpRight aria-hidden="true" className="size-4" />
-              </a>
-            ) : (
-              <span className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap">
-                <time dateTime={notice.date}>{notice.date}</time>
-                <span>{notice.title}</span>
-              </span>
-            )}
-          </li>
-        ))}
+        {items.map((notice, index) => {
+          const safeFileUrl = safeHttpUrl(notice.file_url);
+          return (
+            <li
+              key={`${notice.id}-${index}`}
+              aria-hidden={index >= notices.length ? true : undefined}
+              className="flex items-center gap-3 px-6 text-sm"
+            >
+              {safeFileUrl ? (
+                <a
+                  href={safeFileUrl}
+                  className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <time dateTime={notice.date}>{notice.date}</time>
+                  <span>{notice.title}</span>
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              ) : (
+                <span className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap">
+                  <time dateTime={notice.date}>{notice.date}</time>
+                  <span>{notice.title}</span>
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -17,6 +17,7 @@ export const staffFormFields = [
   "subject",
   "qualification",
   "joining_year",
+  "previous_experience",
   "photo_url",
   "bio",
   "is_active",
@@ -33,6 +34,7 @@ export function createStaffSchema(currentYear: number) {
       subject: z.string().trim().max(120),
       qualification: z.string().trim().min(2).max(240),
       joining_year: z.coerce.number().int().min(1950).max(currentYear),
+      previous_experience: z.coerce.number().int().min(0).max(80).default(0),
       photo_url: z
         .string()
         .trim()

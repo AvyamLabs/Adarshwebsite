@@ -67,6 +67,7 @@ export function StaffForm({
       subject: staff?.subject ?? "",
       qualification: staff?.qualification ?? "",
       joining_year: staff?.joining_year ?? currentYear,
+      previous_experience: staff?.previous_experience ?? 0,
       photo_url: staff?.photo_url ?? "",
       bio: staff?.bio ?? "",
       is_active: staff?.is_active ?? true,
@@ -90,8 +91,9 @@ export function StaffForm({
   const category = watched.category ?? "secondary";
   const isTeaching = subjectStaffCategories.some((item) => item === category);
   const year = Number(watched.joining_year) || currentYear;
+  const previousExperience = Math.max(0, Number(watched.previous_experience) || 0);
   const now = new Date(currentYear, 0, 1);
-  const experience = getExperienceYears(year, now);
+  const experience = getExperienceYears(year, now, previousExperience);
   const studentsTaught = getStudentsTaught(
     year,
     avgStudentsPerYear,
@@ -106,6 +108,7 @@ export function StaffForm({
     subject: isTeaching ? watched.subject || undefined : undefined,
     qualification: watched.qualification || "Qualification",
     joining_year: year,
+    previous_experience: previousExperience,
     experience_years: experience,
     ...(studentsTaught === null ? {} : { students_taught: studentsTaught }),
     photo_url: watched.photo_url || "/person-placeholder.svg",
@@ -218,6 +221,17 @@ export function StaffForm({
             />
             {showFieldError("joining_year")}
           </label>
+          <label className="text-sm font-semibold">
+            Previous experience (years)
+            <input
+              {...form.register("previous_experience", { valueAsNumber: true })}
+              type="number"
+              min={0}
+              max={80}
+              className="mt-2 min-h-11 w-full rounded-lg border border-input bg-background px-3 font-normal"
+            />
+            {showFieldError("previous_experience")}
+          </label>
         </div>
 
         <AvatarUpload
@@ -302,6 +316,7 @@ const fieldNames: StaffFieldName[] = [
   "subject",
   "qualification",
   "joining_year",
+  "previous_experience",
   "photo_url",
   "bio",
   "is_active",

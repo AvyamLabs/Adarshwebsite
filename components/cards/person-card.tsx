@@ -31,7 +31,7 @@ export function PersonCard({ person, variant = "grid", message }: PersonCardProp
         }`}
       >
         <Image
-          src={person.photo_url}
+          src={person.photo_url || "/person-placeholder.svg"}
           alt={person.name}
           fill
           sizes={
@@ -66,7 +66,7 @@ export function PersonCard({ person, variant = "grid", message }: PersonCardProp
                 <div>
                   <dt className="sr-only">{t("studentsTaught")}</dt>
                   <dd className="font-semibold text-foreground">
-                    {person.students_taught.toLocaleString()}{" "}
+                    {person.students_taught.toLocaleString("en-IN")}{" "}
                     <span className="font-normal text-muted-foreground">{t("studentsTaught")}</span>
                   </dd>
                 </div>

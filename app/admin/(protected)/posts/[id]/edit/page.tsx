@@ -9,11 +9,12 @@ type EditPostPageProps = {
 
 export default async function EditPostPage({ params }: EditPostPageProps) {
   const { id } = await params;
+  if (!/^[\da-f-]{36}$/i.test(id)) notFound();
   const { supabase, profile, user } = await requireAdminRole(["admin", "teacher"]);
   const { data: post, error: postError } = await supabase
     .from("posts")
     .select(
-      "id, title, slug, excerpt, cover_url, category_id, content_json, author_id, translations",
+      "id, title, slug, excerpt, cover_url, category_id, content_json, author_id, status, translations",
     )
     .eq("id", id)
     .maybeSingle();
@@ -21,7 +22,13 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     console.error("Could not load the post editor.", postError);
     throw new Error("Could not load this post.");
   }
-  if (!post || (profile.role === "teacher" && post.author_id !== user.id)) notFound();
+  if (
+    !post ||
+    (profile.role === "teacher" &&
+      (post.author_id !== user.id || (post.status !== "draft" && post.status !== "pending")))
+  ) {
+    notFound();
+  }
 
   const { data: categories, error: categoryError } = await supabase
     .from("categories")

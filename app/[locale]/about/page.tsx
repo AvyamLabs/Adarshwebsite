@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { BookOpen, FlaskConical, Trophy } from "lucide-react";
 import { InfoCard } from "@/components/cards/info-card";
 import { AsyncPageBoundary } from "@/components/layout/async-page-boundary";
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     getSiteSettings(),
   ]);
   const bannerImage =
-    settingsResult.data?.about_banner_image_url.trim() ||
+    settingsResult.data?.about_banner_image_url?.trim() ||
     (settingsResult.source === "supabase" ? "/school-placeholder.svg" : aboutPageData.bannerImage);
   return {
     title: t("title"),
@@ -55,10 +55,9 @@ export default function AboutPage() {
 }
 
 async function AboutPageContent() {
-  const [t, tPerson, locale] = await Promise.all([
+  const [t, tPerson] = await Promise.all([
     getTranslations("about"),
     getTranslations("componentUI.person"),
-    getLocale(),
   ]);
   const fallbackTimeline = aboutPageData.timeline.map((item) => ({
     id: item.id,
@@ -87,24 +86,20 @@ async function AboutPageContent() {
   const imageFallback =
     settingsResult.source === "supabase" ? "/school-placeholder.svg" : undefined;
   const bannerImage =
-    settings?.about_banner_image_url.trim() || imageFallback || aboutPageData.bannerImage;
-  const trustImage = settings?.about_image_url.trim() || imageFallback || aboutPageData.schoolImage;
+    settings?.about_banner_image_url?.trim() || imageFallback || aboutPageData.bannerImage;
+  const trustImage =
+    settings?.about_image_url?.trim() || imageFallback || aboutPageData.schoolImage;
   const missionImage =
-    settings?.mission_image_url.trim() || imageFallback || aboutPageData.missionImage;
+    settings?.mission_image_url?.trim() || imageFallback || aboutPageData.missionImage;
   const visionImage =
-    settings?.vision_image_url.trim() || imageFallback || aboutPageData.visionImage;
+    settings?.vision_image_url?.trim() || imageFallback || aboutPageData.visionImage;
   const journeyPoster =
-    settings?.journey_poster_url.trim() || imageFallback || aboutPageData.journeyPoster;
-  const trustName = settings?.trust_name.trim() || t("intro.title");
-  const trustQuote = settings?.trust_quote.trim() || t("intro.text");
+    settings?.journey_poster_url?.trim() || imageFallback || aboutPageData.journeyPoster;
+  const trustName = settings?.trust_name?.trim() || t("intro.title");
+  const trustQuote = settings?.trust_quote?.trim() || t("intro.text");
   const principal = people.find((person) => person.category === "principal");
 
-  const timelineItems =
-    settings && !settings.is_demo
-      ? getTimelineItems(settings, fallbackTimeline)
-      : locale === "en"
-        ? getTimelineItems(settings, fallbackTimeline)
-        : fallbackTimeline;
+  const timelineItems = settings ? getTimelineItems(settings, fallbackTimeline) : fallbackTimeline;
   const visibleTestimonials = testimonials.filter((item) => item.is_visible).slice(0, 3);
 
   return (
@@ -132,15 +127,13 @@ async function AboutPageContent() {
             <PhotoTextRow
               image={{ src: missionImage, alt: t("mission.imageAlt") }}
               title={t("mission.title")}
-              text={
-                locale === "en" && settings?.mission.trim() ? settings.mission : t("mission.text")
-              }
+              text={settings?.mission?.trim() ? settings.mission : t("mission.text")}
               circular
             />
             <PhotoTextRow
               image={{ src: visionImage, alt: t("vision.imageAlt") }}
               title={t("vision.title")}
-              text={locale === "en" && settings?.vision.trim() ? settings.vision : t("vision.text")}
+              text={settings?.vision?.trim() ? settings.vision : t("vision.text")}
               reverse
               circular
             />
@@ -152,7 +145,7 @@ async function AboutPageContent() {
             <SectionHeading title={t("journey.title")} subtitle={t("journey.subtitle")} />
             <div className="mx-auto mt-10 max-w-5xl">
               <VideoPlayer
-                src={settings?.journey_video_url.trim() || aboutPageData.journeyVideo}
+                src={settings?.journey_video_url?.trim() || aboutPageData.journeyVideo}
                 poster={journeyPoster}
               />
             </div>
@@ -168,7 +161,7 @@ async function AboutPageContent() {
             <article className="mx-auto mt-10 grid max-w-5xl overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-soft-md md:grid-cols-[0.8fr_1.2fr]">
               <div className="relative min-h-72 bg-muted md:min-h-full">
                 <Image
-                  src={principal.photo_url}
+                  src={principal.photo_url || "/person-placeholder.svg"}
                   alt={t("principal.imageAlt", { name: principal.name })}
                   fill
                   sizes="(min-width: 768px) 40vw, 100vw"
@@ -180,7 +173,7 @@ async function AboutPageContent() {
                   &ldquo;
                 </span>
                 <blockquote className="text-fluid-lg leading-relaxed text-card-foreground">
-                  {t("principal.message")}
+                  {principal.bio?.trim() || t("principal.message")}
                 </blockquote>
                 <div className="mt-7 border-t border-border pt-5">
                   <p className="font-bold text-card-foreground">{principal.name}</p>
@@ -222,7 +215,7 @@ async function AboutPageContent() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <Image
-                    src={alumnus.photo_url}
+                    src={alumnus.photo_url || "/person-placeholder.svg"}
                     alt={alumnus.name}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"

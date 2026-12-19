@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminRole } from "@/lib/admin/auth";
 import { mergeTextTranslations } from "@/lib/i18n/content";
+import { optionalHttpUrlSchema } from "@/lib/url";
 import type { Json } from "@/types/database";
 
 const testimonialSchema = z.object({
@@ -12,7 +13,7 @@ const testimonialSchema = z.object({
   role: z.string().trim().max(120),
   batch_year: z.coerce.number().int().min(1900).max(2200).optional(),
   text: z.string().trim().min(3).max(3000),
-  photo_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  photo_url: optionalHttpUrlSchema,
   type: z.enum(["alumni", "parent", "student"]),
   is_visible: z.enum(["true", "false"]),
   display_order: z.coerce.number().int().min(0).max(100000),
@@ -23,7 +24,7 @@ const alumniSchema = z.object({
   name: z.string().trim().min(2).max(120),
   batch: z.coerce.number().int().min(1900).max(2200).optional(),
   achievement: z.string().trim().max(1000),
-  photo_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  photo_url: optionalHttpUrlSchema,
   display_order: z.coerce.number().int().min(0).max(100000),
   is_visible: z.enum(["true", "false"]),
 });

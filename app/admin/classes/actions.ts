@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminRole } from "@/lib/admin/auth";
 import { mergeTextTranslations } from "@/lib/i18n/content";
+import { optionalHttpUrlSchema } from "@/lib/url";
 import type { Json } from "@/types/database";
 
 const classSchema = z.object({
@@ -31,7 +32,7 @@ const subjectSchema = z.object({
   name: z.string().trim().min(1).max(120),
   parent_kind: z.enum(["class", "stream", "subject"]),
   parent_id: z.string().uuid(),
-  syllabus_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  syllabus_url: optionalHttpUrlSchema,
   display_order: z.coerce.number().int().min(0).max(100000),
   is_active: z.enum(["true", "false"]),
 });

@@ -12,7 +12,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     <article className="group overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-soft-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1.5 hover:shadow-soft-md">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <Image
-          src={activity.cover_url}
+          src={activity.cover_url || "/school-placeholder.svg"}
           alt={activity.title}
           fill
           sizes="(min-width: 768px) 33vw, 100vw"

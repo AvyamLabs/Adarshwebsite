@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { BookOpen, Download, UsersRound } from "lucide-react";
 import { PersonCard } from "@/components/cards/person-card";
 import { TreeNode } from "@/components/sections/tree-node";
+import { safeHttpUrl } from "@/lib/url";
 import type { ClassNode, Person } from "@/types";
 
 type ClassesExplorerProps = {
@@ -196,17 +197,22 @@ export function ClassesExplorer({ people, classTree }: ClassesExplorerProps) {
               )}
             </section>
 
-            {selectedNode.syllabus_url && (
-              <a
-                href={selectedNode.syllabus_url}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-accent-foreground hover:bg-accent/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <Download aria-hidden="true" className="size-4" />
-                {t("detail.syllabus")}
-              </a>
-            )}
+            {(() => {
+              const safeSyllabusUrl = safeHttpUrl(selectedNode.syllabus_url);
+              return (
+                safeSyllabusUrl && (
+                  <a
+                    href={safeSyllabusUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-accent-foreground hover:bg-accent/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <Download aria-hidden="true" className="size-4" />
+                    {t("detail.syllabus")}
+                  </a>
+                )
+              );
+            })()}
 
             <section
               className="mt-6 border-t border-border pt-5"

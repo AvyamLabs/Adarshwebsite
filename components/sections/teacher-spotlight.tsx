@@ -144,7 +144,7 @@ export function TeacherSpotlight({ people }: TeacherSpotlightProps) {
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       <Image
-                        src={person.photo_url}
+                        src={person.photo_url || "/person-placeholder.svg"}
                         alt={person.name}
                         fill
                         priority={index === 0}
@@ -184,7 +184,7 @@ export function TeacherSpotlight({ people }: TeacherSpotlightProps) {
                                     {t("componentUI.person.studentsTaught")}
                                   </dt>
                                   <dd className="font-semibold text-foreground">
-                                    {person.students_taught.toLocaleString()}
+                                    {person.students_taught.toLocaleString("en-IN")}
                                   </dd>
                                 </div>
                               )}

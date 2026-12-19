@@ -11,6 +11,8 @@ function assertQuery(label: string, error: { code?: string; message: string } | 
   }
 }
 
+export const instant = false;
+
 export default function AdminDashboardPage() {
   return (
     <Suspense fallback={<p className="text-sm text-muted-foreground">Loading dashboard...</p>}>

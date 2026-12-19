@@ -23,7 +23,7 @@ function isStaffField(value: PropertyKey | undefined): value is StaffFieldName {
 }
 
 function staffPhotoObjectFromPublicUrl(value: string) {
-  const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+  const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/$/, "");
   if (!projectUrl) return null;
   for (const bucket of ["avatars", "school-media"] as const) {
     const prefix = `${projectUrl}/storage/v1/object/public/${bucket}/staff/`;
@@ -136,9 +136,17 @@ export async function saveStaffAction(input: unknown): Promise<StaffActionState>
     subject,
     display_order: displayOrder,
   };
-  const result = id
+  let result = id
     ? await supabase.from("staff").update(staff).eq("id", id).select("id").maybeSingle()
     : await supabase.from("staff").insert(staff).select("id").maybeSingle();
+
+  if (result.error && (result.error.code === "42703" || result.error.code === "PGRST204")) {
+    const { previous_experience: _omitted, ...legacyStaff } = staff;
+    void _omitted;
+    result = id
+      ? await supabase.from("staff").update(legacyStaff).eq("id", id).select("id").maybeSingle()
+      : await supabase.from("staff").insert(legacyStaff).select("id").maybeSingle();
+  }
 
   if (result.error) {
     console.error("Could not save staff information.", result.error);

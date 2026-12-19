@@ -304,7 +304,7 @@ export function StaffTable({ staff }: { staff: Person[] }) {
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={person.photo_url}
+                    src={person.photo_url || "/person-placeholder.svg"}
                     alt=""
                     className="size-14 rounded-full object-cover"
                   />
@@ -317,7 +317,7 @@ export function StaffTable({ staff }: { staff: Person[] }) {
                     <p className="mt-1 text-sm text-muted-foreground">
                       Joined {person.joining_year} · {person.experience_years} years
                       {person.students_taught !== undefined
-                        ? ` · ${person.students_taught.toLocaleString()} students`
+                        ? ` · ${person.students_taught.toLocaleString("en-IN")} students`
                         : ""}
                     </p>
                   </div>
@@ -398,7 +398,7 @@ export function StaffTable({ staff }: { staff: Person[] }) {
                     <td className="py-3 pr-4">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={person.photo_url}
+                        src={person.photo_url || "/person-placeholder.svg"}
                         alt=""
                         className="size-10 rounded-full object-cover"
                       />
@@ -409,7 +409,9 @@ export function StaffTable({ staff }: { staff: Person[] }) {
                     <td className="py-3 pr-4">{person.qualification}</td>
                     <td className="py-3 pr-4">{person.joining_year}</td>
                     <td className="py-3 pr-4">{person.experience_years} years</td>
-                    <td className="py-3 pr-4">{person.students_taught?.toLocaleString() ?? "—"}</td>
+                    <td className="py-3 pr-4">
+                      {person.students_taught?.toLocaleString("en-IN") ?? "—"}
+                    </td>
                     <td className="py-3 pr-4">{person.is_active ? "Active" : "Hidden"}</td>
                     <td className="py-3">
                       <StaffRowActions person={person} onFeedback={setFeedback} />

@@ -13,7 +13,7 @@ export function EventCard({ event }: EventCardProps) {
     <article className="group flex overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-soft-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1.5 hover:shadow-soft-md">
       <div className="relative hidden w-2/5 shrink-0 overflow-hidden bg-muted sm:block">
         <Image
-          src={event.cover_url}
+          src={event.cover_url || "/school-placeholder.svg"}
           alt={event.title}
           fill
           sizes="(min-width: 640px) 40vw, 100vw"

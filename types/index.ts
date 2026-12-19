@@ -9,6 +9,7 @@ export type StaffProfile = {
   subject?: string;
   qualification: string;
   joining_year: number;
+  previous_experience?: number;
   photo_url: string;
   bio: string;
   display_order: number;

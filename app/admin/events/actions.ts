@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminRole } from "@/lib/admin/auth";
 import { mergeTextTranslations } from "@/lib/i18n/content";
+import { optionalHttpUrlSchema } from "@/lib/url";
 import type { Json } from "@/types/database";
 
 const eventSchema = z.object({
@@ -12,7 +13,7 @@ const eventSchema = z.object({
   kind: z.enum(["event", "activity"]),
   date: z.string().min(1).max(40),
   description: z.string().trim().max(5000),
-  cover_url: z.union([z.literal(""), z.string().url().max(2000)]),
+  cover_url: optionalHttpUrlSchema,
   category: z.string().trim().max(100),
   is_published: z.enum(["true", "false"]),
   display_order: z.coerce.number().int().min(0).max(100000),
@@ -52,6 +53,12 @@ export async function saveEventAction(formData: FormData) {
     existingTranslations = existing.translations;
   }
   const { id, ...fields } = parsed.data;
+  const rawDate = fields.date.trim();
+  const normalizedDate = /(?:Z|[+-]\d{2}:\d{2})$/i.test(rawDate)
+    ? rawDate
+    : rawDate.length === 16
+      ? `${rawDate}:00Z`
+      : `${rawDate}Z`;
   const event = {
     ...fields,
     translations: mergeTextTranslations(existingTranslations, formData, [
@@ -59,7 +66,7 @@ export async function saveEventAction(formData: FormData) {
       "description",
       "category",
     ]),
-    date: new Date(fields.date).toISOString(),
+    date: new Date(normalizedDate).toISOString(),
     cover_url: fields.cover_url,
     is_published: fields.is_published === "true",
   };

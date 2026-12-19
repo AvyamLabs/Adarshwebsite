@@ -6,8 +6,8 @@ export const teachingCategories: readonly PersonCategory[] = [
   "secondary",
 ];
 
-export function getExperienceYears(joiningYear: number, now = new Date()) {
-  return Math.max(0, now.getFullYear() - joiningYear);
+export function getExperienceYears(joiningYear: number, now = new Date(), previousExperience = 0) {
+  return Math.max(0, now.getFullYear() - joiningYear) + Math.max(0, previousExperience);
 }
 
 export function getStudentsTaught(
@@ -37,7 +37,7 @@ export function addStaffMetrics(
 
   return {
     ...staff,
-    experience_years: getExperienceYears(staff.joining_year, now),
+    experience_years: getExperienceYears(staff.joining_year, now, staff.previous_experience ?? 0),
     ...(studentsTaught === null ? {} : { students_taught: studentsTaught }),
   };
 }

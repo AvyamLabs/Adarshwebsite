@@ -53,12 +53,16 @@ export function mergeTranslationValues(
   fields: readonly string[],
 ): Json {
   const translations: { [key: string]: Json | undefined } =
-    current !== null && typeof current === "object" && !Array.isArray(current) ? current : {};
+    current !== null && typeof current === "object" && !Array.isArray(current)
+      ? { ...current }
+      : {};
 
   for (const locale of ["gu", "hi"] as const) {
     const previous = translations[locale];
     const values: { [key: string]: Json | undefined } =
-      previous !== null && typeof previous === "object" && !Array.isArray(previous) ? previous : {};
+      previous !== null && typeof previous === "object" && !Array.isArray(previous)
+        ? { ...previous }
+        : {};
 
     for (const field of fields) {
       const value = updates[locale]?.[field];

@@ -1,6 +1,7 @@
 /** Usage: <ClassCard classNode={classNode} /> */
 
 import { ArrowUpRight, BookOpen } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import type { ClassNode } from "@/types";
 
 type ClassCardProps = {
@@ -35,8 +36,8 @@ export function ClassCard({ classNode, onSelect }: ClassCardProps) {
       {content}
     </button>
   ) : (
-    <a className={className} href={`/classes#${encodeURIComponent(classNode.id)}`}>
+    <Link className={className} href={`/classes#${encodeURIComponent(classNode.id)}`}>
       {content}
-    </a>
+    </Link>
   );
 }

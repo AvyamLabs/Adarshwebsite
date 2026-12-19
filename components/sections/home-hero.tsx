@@ -60,7 +60,7 @@ export function HomeHero({
           <FadeUp delay={0.25} className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/classes"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 font-bold text-primary shadow-soft-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground shadow-soft-md transition-colors hover:bg-white hover:text-[#0b1c39] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {exploreLabel}
             </Link>
